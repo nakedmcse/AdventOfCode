@@ -12,12 +12,6 @@ void setValue(counter* c, int value) {
     c[value].count++;
 }
 
-int compare_asc(const void* a, const void* b) {
-    const counter* c1 = (const counter*)a;
-    const counter* c2 = (const counter*)b;
-    return c1->count - c2->count;
-}
-
 int compare_desc(const void* a, const void* b) {
     const counter* c1 = (const counter*)a;
     const counter* c2 = (const counter*)b;
