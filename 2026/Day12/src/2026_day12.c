@@ -32,6 +32,50 @@ typedef struct queueitem {
     int node, cost;
 } queueitem;
 
+// Min Heap implementation
+void swap(queueitem *a, queueitem *b) {
+    queueitem temp = *a;
+    *a = *b; *b = temp;
+}
+
+void heapify(queueitem arr[], int n, int i) {
+    int smallest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+
+    if (left < n && arr[left].cost < arr[smallest].cost) smallest = left;
+    if (right < n && arr[right].cost < arr[smallest].cost) smallest = right;
+
+    if (smallest != i) {
+        swap(&arr[i], &arr[smallest]);
+        heapify(arr, n, smallest);
+    }
+}
+
+void heapPush(queueitem **arr, int *n, queueitem a) {
+    *n += 1;
+    *arr = realloc(*arr, *n * sizeof(queueitem));
+    int i = *n - 1;
+    (*arr)[i] = a;
+
+    while (i != 0 && (*arr)[(i - 1) / 2].cost > (*arr)[i].cost) {
+        swap(&(*arr)[i], &(*arr)[(i - 1) / 2]);
+        i = (i - 1) / 2;
+    }
+}
+
+queueitem heapPop(queueitem **arr, int *n) {
+    if (*n <= 0) return (queueitem){.node = 0, .steps = 0};
+
+    queueitem root = (*arr)[0];
+    (*arr)[0] = (*arr)[*n - 1];
+    *n -= 1;
+    *arr = realloc(*arr, *n * sizeof(queueitem));
+
+    heapify(*arr, *n, 0);
+    return root;
+}
+
 roomdef *appendRoomdef(roomdef *head, roomdef newRoom) {
     roomdef *newRoomPtr = (roomdef *)malloc(sizeof(roomdef));
     if (newRoomPtr == NULL) return head;
